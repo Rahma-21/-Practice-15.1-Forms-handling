@@ -8,3 +8,15 @@
 // Type "Aisha" and click: "Hello, Aisha".
 
 // your code
+
+const Fname = document.getElementById("name");
+const btn = document.getElementById("greet");
+const mess = document.getElementById("message");
+
+
+btn.addEventListener("click" , (e) => {
+    const inName = Fname.value.trim();
+    mess.textContent = `Hello, ${inName}`;
+    mess.style.color = "pink";
+    mess.style.fontSize = "24px";
+})

@@ -10,3 +10,25 @@
 // "  Omar  " and click: "Hello, Omar".
 
 // your code
+const inName = document.querySelector("#name");
+const btn = document.querySelector("#greet");
+const mess = document.querySelector("#message");
+
+
+btn.addEventListener("click" , () => {
+    const fname = inName.value.trim();
+    if(!fname) {
+        mess.textContent = "Please type your name";
+        mess.classList.add("error");
+         mess.classList.remove("success");
+        }
+    else {
+        mess.textContent = `Hello, ${fname}`;
+        mess.classList.add("success");
+        mess.classList.remove("error");
+    }
+
+
+})
+
+// if(fname === " ")
