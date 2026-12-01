@@ -11,3 +11,30 @@
 // Correct data: no errors, "Message sent", empty fields.
 
 // your code
+const iForm = document.getElementById("form");
+const iname= document.getElementById("name");
+const errorName = document.getElementById("name-error");
+const itext= document.getElementById("text");
+const errorText= document.getElementById("message-error");
+const messgSuccess= document.getElementById("success");
+
+
+iForm.addEventListener("submit", (e) => {
+    e.preventDefault(); 
+     if(!iname.value.trim()) {
+        errorName.textContent = "Name is required";
+        messgSuccess.textContent='';
+    }
+    else if (itext.value.length < 10) {
+        errorText.textContent = "Message is too short";
+        messgSuccess.textContent='';
+    }
+
+     else {
+        messgSuccess.textContent= `Message sent`;
+         errorName.textContent = "";
+         errorText.textContent = "";
+         iForm.reset();
+    }
+
+})
