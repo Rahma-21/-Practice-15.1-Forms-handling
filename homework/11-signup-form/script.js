@@ -12,6 +12,8 @@
 // Correct data: no errors, welcome message, empty fields.
 
 // your code
+
+// i need to do it in a function and the all erros show up
 const iForm = document.getElementById("form");
 const iname= document.getElementById("name");
 const errorName = document.getElementById("name-error");
@@ -57,7 +59,7 @@ iForm.addEventListener("submit", (e) => {
 })
 
 
-includes
+
    
    
    
