@@ -13,7 +13,6 @@
 
 // your code
 
-// i need to do it in a function and the all erros show up
 const iForm = document.getElementById("form");
 const iname= document.getElementById("name");
 const errorName = document.getElementById("name-error");
@@ -23,49 +22,71 @@ const ipassword = document.getElementById("password");
 const errorPassword = document.getElementById("password-error");
 const messgSuccess= document.getElementById("success");
 
-iForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if(!iname.value.trim()) {
+
+
+
+function ValidateUserName(){
+     if(!iname.value.trim()) {
         errorName.textContent = "Name is required";
         messgSuccess.textContent='';
+        return false;
     }
-    else if (iname.value.length < 2) {
+    else if (iname.value.trim().length < 2) {
         errorName.textContent = "Name is too short";
         messgSuccess.textContent='';
+        return false;
     }
-    else if (!iemail.value.trim()){
+    else {
+         errorName.textContent = "";
+         return true; }
+
+}
+
+function ValidateUserEmail(){
+     if (!iemail.value.trim()){
         errorEmail.textContent = "Email is required";
         messgSuccess.textContent='';
+        return false;
     }
     else if (!iemail.value.includes("@") || !iemail.value.includes(".")){
         errorEmail.textContent = "Enter a valid email";
         messgSuccess.textContent='';
+        return false;
     }
-    else if (!ipassword.value.trim()){
+     else { 
+        errorEmail.textContent = "";
+        return true;}
+}
+function ValidateUserPassword(){
+       if (!ipassword.value.trim()){
         errorPassword.textContent = "Password is required";
         messgSuccess.textContent ='';
+        return false;
     }
-    else if (ipassword.value.length < 8){
+     else if (ipassword.value.trim().length < 8){
         errorPassword.textContent = "Use at least 8 characters";
         messgSuccess.textContent='';
+        return false;
     }
-    else {
+     else {
+        errorPassword.textContent = "";
+         return true;}
+}
+
+iForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    
+    const ValidateName = ValidateUserName();
+    const ValidateEmail = ValidateUserEmail();
+    const ValidatePassword = ValidateUserPassword();
+
+    if (ValidateName && ValidateEmail && ValidatePassword ) {
         messgSuccess.textContent= `Welcome, ${iname.value.trim()}`;
          errorName.textContent = "";
          errorEmail.textContent = "";
          errorPassword.textContent = "";
          iForm.reset();
     }
+   
 })
-
-
-
-   
-   
-   
-    
-
-
-   
-
-    
